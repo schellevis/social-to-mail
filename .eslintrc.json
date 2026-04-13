@@ -1,0 +1,33 @@
+{
+  "env": {
+    "node": true,
+    "es2022": true
+  },
+  "extends": ["eslint:recommended"],
+  "parserOptions": {
+    "ecmaVersion": 2022
+  },
+  "rules": {
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "no-console": "off",
+    "semi": ["error", "always"],
+    "quotes": ["error", "single"]
+  },
+  "overrides": [
+    {
+      "files": ["tests/**/*.js"],
+      "env": {
+        "jest": true
+      }
+    },
+    {
+      "files": ["src/scrapers/browser.js", "src/scrapers/facebook.js",
+                "src/scrapers/instagram.js", "src/scrapers/twitter.js"],
+      "globals": {
+        "window": "readonly",
+        "document": "readonly",
+        "navigator": "readonly"
+      }
+    }
+  ]
+}
