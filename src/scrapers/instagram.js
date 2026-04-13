@@ -96,7 +96,6 @@ async function _extractFromSharedData(page, accountUrl) {
 /**
  * DOM fallback – extract post links from the profile grid.
  * @param {import('puppeteer').Page} page
- * @param {string} accountUrl
  */
 async function _extractFromDom(page) {
   return page.evaluate(() => {
