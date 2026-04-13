@@ -1,0 +1,40 @@
+{
+  "name": "social-to-mail",
+  "version": "1.0.0",
+  "description": "Follow social media feeds (Facebook, Instagram, X) via scraping and deliver new posts by e-mail",
+  "main": "src/index.js",
+  "bin": {
+    "social-to-mail": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "cli": "node src/cli.js",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --forceExit",
+    "lint": "eslint src tests"
+  },
+  "keywords": [
+    "social-media",
+    "scraping",
+    "puppeteer",
+    "email",
+    "newsletter"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "handlebars": "^4.7.8",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^8.0.5",
+    "puppeteer": "^24.40.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
