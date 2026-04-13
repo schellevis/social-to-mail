@@ -2,6 +2,8 @@
 
 Follow social media accounts (Facebook, Instagram, X/Twitter) via **stealth Puppeteer scraping** — no API keys required — and deliver new posts to subscribers by e-mail.
 
+> **For contributors / AI assistants:** see [`CLAUDE.md`](CLAUDE.md) for architecture notes, code conventions, and common pitfalls.
+
 ---
 
 ## Features
@@ -15,6 +17,14 @@ Follow social media accounts (Facebook, Instagram, X/Twitter) via **stealth Pupp
 | **SMTP** | Configurable via environment variables |
 | **Scheduling** | Built-in cron scheduler — run `npm start` and leave it running |
 | **CLI** | Full command-line interface for managing feeds, subscribers and subscriptions |
+
+---
+
+## Requirements
+
+* **Node.js ≥ 22.5** — required for the built-in `node:sqlite` module
+* npm ≥ 9
+* A Chromium-compatible environment (Puppeteer downloads one automatically)
 
 ---
 
@@ -157,3 +167,21 @@ Social media platforms actively try to block automated access. This tool uses:
 * **Proxy support** via `PUPPETEER_ARGS` — e.g. route traffic through Tor or a residential proxy
 
 Even so, platforms may temporarily block your IP or require a login. If scraping fails consistently, consider running behind a rotating proxy or increasing the delay.
+
+---
+
+## Contributing
+
+1. Fork the repository and create a feature branch.
+2. Run `npm install` and make your changes.
+3. Add or update tests in `tests/` — run `npm test` to verify.
+4. Run `npm run lint` and fix any issues.
+5. Open a pull request with a clear description of the change.
+
+See [`CLAUDE.md`](CLAUDE.md) for architecture details, code style rules, and instructions on adding a new platform scraper.
+
+---
+
+## License
+
+MIT
